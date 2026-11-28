@@ -553,6 +553,8 @@
     .slogan text { fill: currentColor; font-family: inherit; font-weight: 700; font-size: 26px; }
     @media (max-width: 640px) { .slogan { display: none; } }
     @media (prefers-reduced-motion: reduce) { .brand-logo { animation: none; } }
+    .news .read-more + .read-more { margin-left: 22px; }
+    .location-email { margin-left: auto; color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
     @media (max-width: 800px) {
       .stage { width: calc(100% - 24px); margin: 12px auto; grid-template-columns: 48px 1fr; min-height: 680px; }
       .menu-toggle { height: 62px; }
@@ -643,6 +645,7 @@
         <a href="#web-development">Web development ↗</a>
         <a href="#about">About Cybercrow ↗</a>
         <a href="#riverside">Find us ↗</a>
+        <a href="mailto:cyberxcrow@gmail.com">Email us ↗</a>
       </div>
 
       <section class="hero" id="home">
@@ -747,6 +750,7 @@
         <span class="location-label">Location</span>
         <span class="location-name">Riverside, Nairobi</span>
         <span class="location-note">Kenya</span>
+        <a class="location-email" href="mailto:cyberxcrow@gmail.com">cyberxcrow@gmail.com</a>
       </section>
 
       <section class="bottom" id="highlights">
@@ -763,6 +767,7 @@
           <h3>Get started</h3>
           <p>Tell us what your business needs. We listen first, then design a solution that is easy to use and grow.</p>
           <a class="read-more" href="#products">See our services ↗</a>
+          <a class="read-more" href="mailto:cyberxcrow@gmail.com">cyberxcrow@gmail.com ↗</a>
         </div>
       </section>
 
@@ -844,6 +849,39 @@
       if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); return; }
       var pl = v.play(); if (pl && pl.catch) pl.catch(function () {});
     })();
+  </script>
+  <script>
+  (function () {
+    var AC = window.AudioContext || window.webkitAudioContext, ctx = null;
+    if (!AC) return;
+    function glass() {
+      try {
+        if (!ctx) ctx = new AC();
+        if (ctx.state === "suspended") ctx.resume();
+        var t = ctx.currentTime, master = ctx.createGain();
+        master.gain.value = 0.22; master.connect(ctx.destination);
+        var base = 2100 + Math.random() * 500;
+        [[1, 0.9, 0.16], [2.32, 0.5, 0.11], [4.25, 0.35, 0.08], [6.63, 0.2, 0.05]].forEach(function (p) {
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "sine"; o.frequency.value = base * p[0];
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(p[1], t + 0.002);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + p[2] + 0.12);
+          o.connect(g); g.connect(master); o.start(t); o.stop(t + p[2] + 0.15);
+        });
+        var len = Math.floor(ctx.sampleRate * 0.012), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        var n = ctx.createBufferSource(); n.buffer = buf;
+        var hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 5000;
+        var ng = ctx.createGain(); ng.gain.value = 0.5;
+        n.connect(hp); hp.connect(ng); ng.connect(master); n.start(t);
+      } catch (e) {}
+    }
+    document.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      glass();
+    }, true);
+  })();
   </script>
 </body>
 </html>
