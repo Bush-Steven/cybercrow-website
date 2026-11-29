@@ -171,10 +171,22 @@
       z-index: 20;
     }
     .nav-dropdown.open .nav-drop-menu { display: block; }
+    .site-footer { padding: 22px 34px; background: #1b1b1d; border-top: 1px solid rgba(255,255,255,.08); text-align: center; }
+    .site-footer p { margin: 0; color: #8e8e93; font-size: 13px; letter-spacing: .02em; }
+    @media (max-width: 800px) { .site-footer { padding: 20px 24px; } }
     .faq { margin-top: 42px; max-width: 820px; scroll-margin-top: 20px; }
     .faq .eyebrow { color: #8e8e93; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
-    .faq h3 { margin: 14px 0 18px; font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -.04em; font-weight: 650; }
-    .faq-list { border-top: 1px solid var(--line); }
+    .faq > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; background: #252527; border: 1px solid rgba(255,255,255,.1); cursor: pointer; list-style: none; }
+    .faq > summary::-webkit-details-marker { display: none; }
+    .faq-head { display: flex; flex-direction: column; gap: 8px; }
+    .faq-title { font-size: clamp(20px, 2.2vw, 28px); font-weight: 650; letter-spacing: -.03em; color: #f0f0f2; }
+    .faq > summary::after { content: "\2304"; color: #05cfff; font-size: 26px; line-height: 1; transition: transform .2s ease; }
+    .faq[open] > summary::after { transform: rotate(180deg); }
+    .faq > summary:hover .faq-title { color: #05cfff; }
+    .faq > summary:focus-visible { outline: 2px solid #05cfff; outline-offset: 3px; }
+    .faq[open] > summary { border-bottom-color: transparent; }
+    .faq-list { border: 1px solid rgba(255,255,255,.1); border-top: 0; padding: 0 24px 6px; background: #222224; }
+    .faq-list details:last-child { border-bottom: 0; }
     .faq-list details { border-bottom: 1px solid var(--line); }
     .faq-list summary { position: relative; padding: 18px 40px 18px 0; cursor: pointer; list-style: none; font-size: 16px; font-weight: 600; color: #f0f0f2; }
     .faq-list summary::-webkit-details-marker { display: none; }
@@ -802,9 +814,8 @@
             <p>We listen first, design around real needs, and deliver solutions that are easy to use, maintain and grow.</p>
           </article>
         </div>
-        <div class="faq" id="faqs">
-          <span class="eyebrow">FAQs</span>
-          <h3>Frequently asked questions</h3>
+        <details class="faq" id="faqs">
+          <summary><span class="faq-head"><span class="eyebrow">FAQs</span><span class="faq-title">Frequently asked questions</span></span></summary>
           <div class="faq-list">
             <details><summary>What does Buchi Tech do?</summary><p>Buchi Tech is a technology and digital security brand. We build web app management systems, design and develop websites, run cybersecurity awareness training, and provide design and print services such as logos and branding.</p></details>
             <details><summary>What is a web app management system?</summary><p>It is a web-based application that helps a business run its daily operations in one place, such as bookings, queues, attendance, sales, customer records and reports. Staff use it from a browser on a computer, tablet or phone, so there is nothing complicated to install.</p></details>
@@ -818,7 +829,7 @@
             <details><summary>Will I get help after my system or website is live?</summary><p>We can agree on ongoing support and maintenance with you, including updates and fixes. Ask us about the support options when you request your quote.</p></details>
             <details><summary>How do I get started?</summary><p>Tap the green Chat with us button to message us on WhatsApp, or send us an email using the link in the Get started section. We are based in Riverside, Nairobi, Kenya.</p></details>
           </div>
-        </div>
+        </details>
       </section>
 
       <section class="location-strip" id="riverside">
@@ -846,6 +857,9 @@
         </div>
       </section>
 
+      <footer class="site-footer">
+        <p>&copy; 2023 Buchitech. All rights reserved.</p>
+      </footer>
     </section>
   </main>
   <a class="wa-chat" id="waChat" href="#home" data-p1="254740" data-p2="109104" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
@@ -972,6 +986,19 @@
     });
     var wa = document.getElementById("waChat");
     if (wa) wa.setAttribute("href", "https://wa.me/" + wa.getAttribute("data-p1") + wa.getAttribute("data-p2") + "?text=" + encodeURIComponent("Hello Buchi Tech, I would like to make an enquiry."));
+  })();
+  </script>
+  <script>
+  (function () {
+    var f = document.getElementById("faqs");
+    if (!f) return;
+    function openFaq() { f.open = true; }
+    if (location.hash === "#faqs") openFaq();
+    window.addEventListener("hashchange", function () { if (location.hash === "#faqs") openFaq(); });
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href="#faqs"]');
+      if (a) openFaq();
+    });
   })();
   </script>
 </body>
