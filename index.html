@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Buchi Tech — Digital Security, Web &amp; Design</title>
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+  <meta name="theme-color" content="#202022">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -650,7 +651,38 @@
       .bottom-image { min-height: 160px; }
       .rail-links { gap: 18px; }
     }
-  </style>
+      /* responsive + interactive layer */
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    a, button, summary { -webkit-tap-highlight-color: rgba(5,207,255,.18); touch-action: manipulation; }
+    .brand, .brand-logo { flex: none; }
+    .menu-panel { flex-wrap: wrap; gap: 4px 30px; }
+    .menu-panel a { display: inline-flex; align-items: center; min-height: 44px; }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (hover: hover) {
+      .service-card:hover, .about-pillars article:hover { box-shadow: inset 0 2px 0 #05cfff; }
+      .about-pillars article { transition: background .2s ease, box-shadow .2s ease; }
+      .about-pillars article:hover { background: #2b2b2e; }
+    }
+    .discover:active, .read-more:active, .wa-chat:active, .menu-panel a:active { transform: scale(.96); }
+    .to-top { position: fixed; right: 29px; bottom: 96px; z-index: 40; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(5,207,255,.6); background: rgba(23,23,25,.92); color: #05cfff; font-size: 20px; line-height: 1; display: grid; place-items: center; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .25s ease, transform .25s ease, background .2s ease; }
+    .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+    .to-top:hover { background: #05cfff; color: #06121a; }
+    @media (max-width: 460px) { .to-top { right: 21px; bottom: 84px; } }
+    @media (max-width: 1100px) { .slogan { flex-basis: 260px; } }
+    @media (max-width: 800px) {
+      .nav { display: none; }
+      .topbar { justify-content: flex-start; }
+      .slogan { display: block; flex: 0 1 230px; margin: 0 0 0 12px; }
+      .slogan svg { height: 30px; }
+      .hero { min-height: 600px; }
+      .hero-copy { top: 40%; }
+      .menu-panel { max-height: calc(100vh - 62px); overflow-y: auto; }
+      .menu-panel.open { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+    }
+    @media (max-width: 340px) { .slogan { display: none; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } .to-top { transition: none; } }
+</style>
 </head>
 <body>
   <main class="stage">
@@ -709,9 +741,14 @@
       </header>
 
       <div class="menu-panel" id="menuPanel">
+        <a href="#home">Home ↗</a>
         <a href="#products">Our services ↗</a>
+        <a href="#web-app-management-systems">Web app systems ↗</a>
         <a href="#web-development">Web development ↗</a>
+        <a href="#cybersecurity-awareness">Cybersecurity awareness ↗</a>
+        <a href="#design-and-print">Design &amp; print ↗</a>
         <a href="#about">About Buchi Tech ↗</a>
+        <a href="#faqs">FAQs ↗</a>
         <a href="#riverside">Find us ↗</a>
         <a class="email-link" data-u="cyberxcrow" data-d="gmail.com" data-keep><svg class="mail-ico" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#4caf50" d="M45 16.2l-5 2.75-5 4.75L35 40h7c1.657 0 3-1.343 3-3V16.2z"/><path fill="#1e88e5" d="M3 16.2l3.614 1.71L13 23.7V40H6c-1.657 0-3-1.343-3-3V16.2z"/><polygon fill="#e53935" points="35,11.2 24,19.45 13,11.2 12,17 13,23.7 24,31.95 35,23.7 36,17"/><path fill="#c62828" d="M3 12.298V16.2l10 7.5V11.2L9.876 8.859C9.132 8.301 8.228 8 7.298 8h0C4.924 8 3 9.924 3 12.298z"/><path fill="#fbc02d" d="M45 12.298V16.2l-10 7.5V11.2l3.124-2.341C38.868 8.301 39.772 8 40.702 8h0C43.076 8 45 9.924 45 12.298z"/></svg><span class="em">Email us</span> ↗</a>
       </div>
@@ -1000,6 +1037,33 @@
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest('a[href="#faqs"]');
       if (a) openFaq();
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ("IntersectionObserver" in window && !reduce) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+      }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+      document.querySelectorAll(".service-card, .about-pillars article, .about-intro, .events, .news, .bottom-image, .faq, .location-strip").forEach(function (el) {
+        el.classList.add("reveal"); io.observe(el);
+      });
+    }
+    var tt = document.createElement("button");
+    tt.className = "to-top"; tt.type = "button"; tt.setAttribute("aria-label", "Back to top"); tt.innerHTML = "&#8593;";
+    document.body.appendChild(tt);
+    function onScroll() { tt.classList.toggle("show", window.scrollY > 600); }
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    tt.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
+    var panel = document.getElementById("menuPanel"), toggle = document.getElementById("menuToggle");
+    function closePanel() { panel.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
+    document.addEventListener("click", function (e) {
+      if (panel && toggle && panel.classList.contains("open") && !panel.contains(e.target) && !toggle.contains(e.target)) closePanel();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && panel && toggle && panel.classList.contains("open")) { closePanel(); toggle.focus(); }
     });
   })();
   </script>
