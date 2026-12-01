@@ -708,6 +708,34 @@
     .cursor-glow { position: fixed; left: 0; top: 0; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%; pointer-events: none; z-index: 35; background: radial-gradient(circle, rgba(5,207,255,.14) 0%, rgba(5,207,255,.05) 38%, rgba(5,207,255,0) 68%); mix-blend-mode: screen; opacity: 0; transition: opacity .3s ease; will-change: transform; }
     .cursor-glow.on { opacity: 1; }
     .topbar .menu-panel { top: 100%; left: 0; right: 0; }
+    /* responsive polish */
+    .bottom > * { min-width: 0; }
+    .email-link, .email-link .em { overflow-wrap: anywhere; }
+    .discover { white-space: nowrap; }
+    .menu-panel { max-height: calc(100vh - 90px); overflow-y: auto; }
+    .wa-chat { right: max(22px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); }
+    @media (max-width: 1000px) and (min-width: 801px) { .slogan { flex: 0 1 190px; margin-right: 14px; } .nav { gap: 18px; } }
+    .discover { max-width: 100%; }
+    @media (max-width: 480px) { .discover { white-space: normal; padding: 12px 20px; letter-spacing: .1em; font-size: 13px; } }
+    @media (max-width: 520px) {
+      .bottom { grid-template-columns: minmax(0, 1fr); }
+      .news .read-more + .read-more { margin-left: 0; display: flex; }
+      .events-logo { width: 150px; }
+    }
+    @media (max-width: 800px), (pointer: coarse) {
+      .read-more { padding: 12px 0 6px; }
+      .rail-links a { padding: 10px 12px; display: inline-block; }
+      .faq-list summary { padding-top: 20px; padding-bottom: 20px; }
+    }
+    @media (max-height: 520px) and (min-width: 801px) {
+      .topbar, .menu-toggle, .stage.compact .topbar, .stage.compact .menu-toggle { height: 56px; }
+      .brand-logo, .stage.compact .brand-logo { height: 44px; }
+      html { scroll-padding-top: 70px; }
+      .hero { min-height: 380px; }
+    }
+    @media (max-width: 800px) { .to-top { bottom: max(84px, calc(env(safe-area-inset-bottom) + 70px)); } }
+    @media (min-width: 1700px) { .stage { width: min(1480px, calc(100% - 120px)); } }
+    @media (max-width: 800px) { .site-footer { padding-bottom: 96px; } }
 </style>
 </head>
 <body>
